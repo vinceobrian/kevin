@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appreciation for Kevin</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+        }
+        
+        header {
+            margin-bottom: 2rem;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            opacity: 0.9;
+        }
+        
+        .appreciation-meter {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+        
+        .meter-label {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .meter-container {
+            height: 30px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+        
+        .meter-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ff9a9e 0%, #fad0c4 100%);
+            border-radius: 15px;
+            transition: width 1.5s ease-in-out;
+        }
+        
+        .message-container {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+        
+        .message {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        
+        .highlight {
+            background: linear-gradient(90deg, #ff9a9e 0%, #fad0c4 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: bold;
+        }
+        
+        .interactive-section {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .appreciation-btn {
+            background: linear-gradient(90deg, #ff9a9e 0%, #fad0c4 100%);
+            border: none;
+            border-radius: 50px;
+            padding: 0.8rem 1.5rem;
+            color: #333;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .appreciation-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background-color: #f0f;
+            opacity: 0;
+        }
+        
+        .heart {
+            color: #ff6b6b;
+            font-size: 1.5rem;
+            margin: 0 5px;
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+            100% { transform: scale(1); }
+        }
+        
+        footer {
+            margin-top: 2rem;
+            opacity: 0.8;
+        }
+        
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .message {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Hey Kevin <span class="heart">♥</span></h1>
+            <p class="subtitle">This is how much I appreciate having you as a roommate!</p>
+        </header>
+        
+        <div class="appreciation-meter">
+            <p class="meter-label">My Appreciation Level:</p>
+            <div class="meter-container">
+                <div class="meter-fill" id="meterFill"></div>
+            </div>
+            <p id="meterText">Calculating...</p>
+        </div>
+        
+        <div class="message-container">
+            <p class="message">Living with you has been <span class="highlight">awesome</span>. From the late-night talks to sharing meals, you've made this place feel like home.</p>
+            <p class="message">I appreciate how <span class="highlight">considerate</span> you are, how you always clean up after yourself, and how you're there when I need someone to talk to.</p>
+            <p class="message">Thanks for being such a <span class="highlight">great roommate</span> and an even better friend!</p>
+        </div>
+        
+        <div class="interactive-section">
+            <button class="appreciation-btn" id="moreBtn">Show More Appreciation</button>
+            <button class="appreciation-btn" id="confettiBtn">Celebrate Kevin!</button>
+            <button class="appreciation-btn" id="surpriseBtn">Surprise Message</button>
+        </div>
+        
+        <footer>
+            <p>Made with <span class="heart">♥</span> by your roommate</p>
+        </footer>
+    </div>
+
+    <script>
+        // Animate the appreciation meter
+        document.addEventListener('DOMContentLoaded', function() {
+            const meterFill = document.getElementById('meterFill');
+            const meterText = document.getElementById('meterText');
+            
+            // Animate the meter to 100%
+            setTimeout(() => {
+                meterFill.style.width = '100%';
+                meterText.textContent = '100% - Maximum Appreciation!';
+            }, 1000);
+            
+            // Interactive buttons
+            const moreBtn = document.getElementById('moreBtn');
+            const confettiBtn = document.getElementById('confettiBtn');
+            const surpriseBtn = document.getElementById('surpriseBtn');
+            
+            moreBtn.addEventListener('click', function() {
+                alert("Seriously Kevin, you're the best! Thanks for everything!");
+            });
+            
+            confettiBtn.addEventListener('click', function() {
+                createConfetti();
+            });
+            
+            surpriseBtn.addEventListener('click', function() {
+                const messages = [
+                    "You make this apartment feel like home!",
+                    "I appreciate how you always respect my space!",
+                    "Thanks for being so easy to live with!",
+                    "You're not just a roommate, you're a friend!",
+                    "I'm grateful for all the good times we've shared!"
+                ];
+                
+                const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+                alert(randomMessage);
+            });
+            
+            // Confetti effect
+            function createConfetti() {
+                const colors = ['#ff6b6b', '#4ecdc4', '#ffe66d', '#ff9a9e', '#a29bfe'];
+                
+                for (let i = 0; i < 100; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.opacity = '1';
+                    document.body.appendChild(confetti);
+                    
+                    // Animation
+                    const animation = confetti.animate([
+                        { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                        { transform: `translateY(${window.innerHeight}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                    ], {
+                        duration: 2000 + Math.random() * 3000,
+                        easing: 'cubic-bezier(0.1, 0.8, 0.2, 1)'
+                    });
+                    
+                    // Remove confetti after animation
+                    animation.onfinish = () => {
+                        confetti.remove();
+                    };
+                }
+            }
+        });
+    </script>
+</body>
+</html>
